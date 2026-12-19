@@ -59,34 +59,21 @@
             <form id="loginForm" onsubmit="handleUserLogin(event)" class="space-y-3.5">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Correo Electrónico</label>
-                    <input type="email" id="loginEmail" required placeholder="docente@escuela.edu.mx" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="email" id="loginEmail" required autocomplete="username" placeholder="docente@escuela.edu.mx" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
                     <i data-lucide="log-in" class="w-4 h-4"></i> Entrar a mi Espacio Docente
                 </button>
-                <div class="bg-indigo-50/80 p-3 rounded-xl border border-indigo-100 text-[11px] text-indigo-950 space-y-2">
-                    <p class="font-bold flex items-center gap-1"><i data-lucide="key-round" class="w-3.5 h-3.5 text-indigo-600"></i> Cuentas de Prueba Precargadas (1 clic):</p>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="quickFillLogin('admin@aulamx.edu.mx', 'Admin2026')" class="bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold py-1.5 px-2 rounded-lg text-left transition">
-                            <span class="block font-bold">👑 Admin (Matemáticas)</span>
-                            <span class="text-[10px] text-slate-500">admin@aulamx.edu.mx</span>
-                        </button>
-                        <button type="button" onclick="quickFillLogin('colega@aulamx.edu.mx', 'Docente2026')" class="bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold py-1.5 px-2 rounded-lg text-left transition">
-                            <span class="block font-bold">👩‍🏫 Colega (Español)</span>
-                            <span class="text-[10px] text-slate-500">colega@aulamx.edu.mx</span>
-                        </button>
-                    </div>
-                </div>
             </form>
 
             <form id="registerForm" onsubmit="handleUserRegister(event)" class="hidden space-y-3">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre Completo del Docente</label>
-                    <input type="text" id="regName" required placeholder="Prof. Miguel Terriquez Corona" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
+                    <input type="text" id="regName" required placeholder="Ej. Prof. Ana María López" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Correo Electrónico</label>
@@ -98,7 +85,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-indigo-900 mb-1">Código de Invitación Escolar</label>
-                    <input type="text" id="regInviteCode" required placeholder="Ej. NEM-2026" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-xl px-3.5 py-2 text-sm font-mono uppercase">
+                    <input type="text" id="regInviteCode" required placeholder="Solicítalo al Administrador" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-xl px-3.5 py-2 text-sm font-mono uppercase">
                 </div>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
                     <i data-lucide="user-plus" class="w-4 h-4"></i> Registrar mi Cuenta Privada
@@ -106,7 +93,7 @@
             </form>
 
             <div class="pt-2 border-t border-slate-100 text-center text-[11px] text-slate-400">
-                🔒 Datos aislados por usuario • Nube aulamx-77981 • App instalable (PWA)
+                🔒 Espacio privado e independiente por docente • Nube Institucional Activa
             </div>
         </div>
     </div>
@@ -204,7 +191,7 @@
                         <span id="groupCycleBadge" class="bg-white/20 px-2 py-0.5 rounded-md text-white">Ciclo 2026-2027</span>
                         <span id="groupBadgeSubject">Matemáticas</span>
                         <span>•</span>
-                        <span id="groupBadgeGrade">1° Secundaria • <span id="studentCountHeader">8</span> alumnos</span>
+                        <span id="groupBadgeGrade">1° Secundaria • <span id="studentCountHeader">0</span> alumnos</span>
                     </div>
                     <div class="flex items-center gap-3 mt-1">
                         <h2 id="activeGroupTitle" class="text-xl sm:text-2xl font-bold">1° A - Matemáticas</h2>
@@ -262,15 +249,15 @@
                         </table>
                     </div>
                     <div id="gradebookEmptyState" class="hidden p-10 text-center space-y-2">
-                        <p class="font-bold text-slate-800">No hay actividades registradas en este filtro</p>
-                        <p class="text-xs text-slate-500">Crea una actividad evaluable para comenzar a registrar calificaciones.</p>
+                        <p class="font-bold text-slate-800">Aún no hay alumnos registrados en este grupo</p>
+                        <p class="text-xs text-slate-500">Ve a <strong>Gestión → Lista de Alumnos</strong> para agregar o importar tu lista desde Excel.</p>
                     </div>
                 </div>
 
                 <div id="subview-rubricas" class="hidden space-y-4">
                     <div class="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200">
                         <div>
-                            <h3 class="font-bold text-slate-900">Banco de Instrumentos de Evaluación (<span id="rubricCountBadge">2</span>)</h3>
+                            <h3 class="font-bold text-slate-900">Banco de Instrumentos de Evaluación (<span id="rubricCountBadge">0</span>)</h3>
                             <p class="text-xs text-slate-500">Haz clic sobre cualquier rúbrica o lista de cotejo para verla completa, editarla o imprimirla.</p>
                         </div>
                         <button onclick="openNewRubricModal()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition">
@@ -364,9 +351,13 @@
                         <input type="date" id="attendanceDate" onchange="renderAttendance()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800">
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openQrScannerModal()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-3 py-2 rounded-xl shadow-sm transition"><i data-lucide="scan-line" class="w-4 h-4"></i><span>Escanear QR</span></button>
-                        <button onclick="openQrCardsModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-3 py-2 rounded-xl transition"><i data-lucide="id-card" class="w-4 h-4"></i><span>Credenciales QR</span></button>
-                        <button onclick="markAllPresent()" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs px-3 py-2 rounded-xl transition"><i data-lucide="check-check" class="w-4 h-4"></i><span>Todos Presentes (A)</span></button>
+                        <button onclick="openStepByStepAttendanceModal()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                            <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                            <span>Pase de Lista Rápido (1 por 1)</span>
+                        </button>
+                        <button onclick="openQrScannerModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs px-3 py-2.5 rounded-xl shadow-sm transition"><i data-lucide="scan-line" class="w-4 h-4"></i><span>Escanear QR</span></button>
+                        <button onclick="openQrCardsModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-3 py-2.5 rounded-xl transition"><i data-lucide="id-card" class="w-4 h-4"></i><span>Credenciales QR</span></button>
+                        <button onclick="markAllPresent()" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition"><i data-lucide="check-check" class="w-4 h-4"></i><span>Todos (A)</span></button>
                     </div>
                 </div>
 
@@ -542,8 +533,8 @@
                     </div>
                     <div id="criteriaList" class="space-y-2.5"></div>
                     <div class="flex justify-between pt-2">
-                        <button onclick="addNewCriterion()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> Añadir rubro</button>
-                        <button onclick="saveCriteria()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 py-2 rounded-xl shadow-sm">Guardar Ponderación</button>
+                        <button type="button" onclick="addNewCriterion()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> Añadir rubro</button>
+                        <button type="button" onclick="saveCriteria()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 py-2 rounded-xl shadow-sm">Guardar Ponderación</button>
                     </div>
                 </div>
 
@@ -552,7 +543,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                             <div>
                                 <h3 class="font-bold text-slate-900 flex items-center gap-2"><i data-lucide="cloud-cog" class="w-5 h-5 text-indigo-600"></i> Nube Institucional Centralizada (aulamx-77981)</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Tu proyecto de Firebase ya está preconfigurado para sincronizar automáticamente todos los dispositivos y entregas de alumnos.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Proyecto Firebase preconfigurado para sincronizar automáticamente todos los dispositivos y entregas de alumnos.</p>
                             </div>
                             <span id="cloudPanelBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">☁️ Nube Conectada</span>
                         </div>
@@ -583,12 +574,12 @@
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                         <div>
                             <h3 class="font-bold text-slate-900">Respaldo Local y Datos de Prueba</h3>
-                            <p class="text-xs text-slate-500">Exporta tu espacio privado en archivo .json o restablece los datos de ejemplo para pruebas.</p>
+                            <p class="text-xs text-slate-500">Exporta tu espacio privado en archivo .json o restablece datos de ejemplo.</p>
                         </div>
                         <div class="flex flex-wrap gap-2.5">
                             <button onclick="exportFullBackup()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition"><i data-lucide="download" class="w-4 h-4"></i> Descargar Respaldo (.json)</button>
                             <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-4 py-2.5 rounded-xl cursor-pointer transition"><i data-lucide="upload" class="w-4 h-4"></i> Restaurar Respaldo (.json)<input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden"></label>
-                            <button type="button" onclick="resetDemoDataForCurrentUser()" class="flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Recargar Datos de Ejemplo</button>
+                            <button type="button" onclick="resetDemoDataForCurrentUser()" class="flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Cargar Datos de Ejemplo</button>
                         </div>
                     </div>
                 </div>
@@ -597,7 +588,7 @@
                     <div class="bg-indigo-50/80 border border-indigo-200 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 class="font-bold text-indigo-950 text-sm flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i> Panel Ejecutivo: Control de Usuarios y Auditoría</h3>
-                            <p class="text-xs text-indigo-800 mt-1">Administra cuentas, revisa métricas de adopción y exporta reportes directivos sin exponer datos sensibles de los alumnos.</p>
+                            <p class="text-xs text-indigo-800 mt-1">Administra cuentas, revisa métricas de adopción o elimina usuarios permanentemente.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="exportAdminAuditReportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Reporte Ejecutivo (.csv)</button>
@@ -620,7 +611,7 @@
                         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Nombre Docente</label><input type="text" id="admNewUserName" required placeholder="Nombre completo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"></div>
                         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Correo Electrónico</label><input type="email" id="admNewUserEmail" required placeholder="correo@escuela.edu.mx" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"></div>
                         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Contraseña Temporal</label><input type="text" id="admNewUserPass" required minlength="6" placeholder="Ej. Docente2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono"></div>
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-3 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-1"><i data-lucide="user-plus" class="w-4 h-4"></i> Crear Cuenta Docente</button>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-3 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-1"><i data-lucide="user-plus" class="w-4 h-4"></i> Crear Cuenta en Blanco</button>
                     </form>
 
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
@@ -645,7 +636,62 @@
         </main>
     </div>
 
-    <!-- MODALES -->
+    <!-- MODAL PASE DE LISTA RÁPIDO 1 POR 1 (IDEAL PARA CELULAR) -->
+    <div id="modalStepAttendance" onclick="if(event.target === this) closeModal('modalStepAttendance')" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                <div>
+                    <span id="stepAttGroupBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">Grupo</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-1">Pase de Lista Rápido</h3>
+                </div>
+                <button onclick="closeModal('modalStepAttendance')" class="text-slate-400 hover:text-slate-700 bg-slate-100 p-2 rounded-xl"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                    <span id="stepAttCounter">Alumno 1 de 10</span>
+                    <span id="stepAttDateLabel" class="text-indigo-600">Fecha</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="stepAttProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center space-y-2">
+                <span id="stepAttListNumber" class="inline-block px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">N.L. 1</span>
+                <h4 id="stepAttStudentName" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Nombre del Alumno</h4>
+                <p class="text-xs text-slate-500">Estado actual: <strong id="stepAttCurrentStatus" class="text-indigo-700">Asistencia (A)</strong></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="recordStepAttendance('A')" class="py-4 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-sm shadow-sm transition flex flex-col items-center justify-center gap-1">
+                    <span class="text-xl">✅</span>
+                    <span>Asistencia (A)</span>
+                </button>
+                <button type="button" onclick="recordStepAttendance('F')" class="py-4 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-extrabold text-sm shadow-sm transition flex flex-col items-center justify-center gap-1">
+                    <span class="text-xl">❌</span>
+                    <span>Falta (F)</span>
+                </button>
+                <button type="button" onclick="recordStepAttendance('R')" class="py-4 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-sm shadow-sm transition flex flex-col items-center justify-center gap-1">
+                    <span class="text-xl">⏰</span>
+                    <span>Retardo (R)</span>
+                </button>
+                <button type="button" onclick="recordStepAttendance('J')" class="py-4 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-extrabold text-sm shadow-sm transition flex flex-col items-center justify-center gap-1">
+                    <span class="text-xl">📄</span>
+                    <span>Justificante (J)</span>
+                </button>
+            </div>
+
+            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                <button type="button" id="btnStepAttPrev" onclick="stepAttendancePrev()" class="flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-indigo-600 px-3 py-2 rounded-xl bg-slate-100">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Anterior
+                </button>
+                <button type="button" onclick="closeModal('modalStepAttendance')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-2">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES RESTANTES -->
     <div id="modalAdminResetPass" onclick="if(event.target === this) closeModal('modalAdminResetPass')" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 space-y-4">
             <div class="flex justify-between items-center pb-2 border-b border-slate-100">
@@ -1029,7 +1075,7 @@
             <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto"><i data-lucide="alert-triangle" class="w-6 h-6"></i></div>
             <div>
                 <h3 id="confirmDeleteTitle" class="text-base font-bold text-slate-900">¿Confirmar eliminación?</h3>
-                <p id="confirmDeleteMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Esta acción eliminará el registro seleccionado y sus calificaciones asociadas.</p>
+                <p id="confirmDeleteMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Esta acción eliminará el registro seleccionado permanentemente.</p>
             </div>
             <div class="grid grid-cols-2 gap-2.5 pt-2">
                 <button type="button" onclick="closeModal('modalConfirmDelete')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
@@ -1452,6 +1498,47 @@
             }
         };
 
+        // ESTADO LIMPIO EN BLANCO PARA CADA DOCENTE NUEVO (SIN CLONAR DATOS DEL ADMIN)
+        function buildBlankTeacherState() {
+            return {
+                activeGroupId: 'grp-init-1',
+                activeCycleFolder: 'ALL',
+                activeTrimester: '1',
+                isOfflineMode: false,
+                scheduleConfig: {
+                    cycleStart: '2026-08-24',
+                    cycleEnd: '2027-07-16',
+                    slots: []
+                },
+                rubrics: [],
+                groups: [
+                    {
+                        id: 'grp-init-1',
+                        cycle: '2026-2027',
+                        archived: false,
+                        grade: '1°',
+                        section: 'A',
+                        subject: 'Mi Asignatura',
+                        criteria: [
+                            { id: 'crit-1', name: 'Actividades en Clase', weight: 40, color: 'indigo' },
+                            { id: 'crit-2', name: 'Proyectos / Cuaderno', weight: 30, color: 'emerald' },
+                            { id: 'crit-3', name: 'Examen Parcial', weight: 20, color: 'amber' },
+                            { id: 'crit-4', name: 'Participación', weight: 10, color: 'sky' }
+                        ],
+                        students: [],
+                        activities: [],
+                        grades: {},
+                        attendance: {},
+                        dailyLogs: {},
+                        incidents: [],
+                        recoveryPlans: {},
+                        portfolioSubmissions: [],
+                        lessonPlans: []
+                    }
+                ]
+            };
+        }
+
         function buildAdminDemoState() {
             return {
                 activeGroupId: 'grp-1',
@@ -1464,11 +1551,7 @@
                     slots: [
                         { id: 'sch-1', groupId: 'grp-1', day: 1, startTime: '07:30', endTime: '08:20', room: 'Aula 4' },
                         { id: 'sch-2', groupId: 'grp-2', day: 1, startTime: '08:20', endTime: '09:10', room: 'Aula 8' },
-                        { id: 'sch-3', groupId: 'grp-1', day: 2, startTime: '09:10', endTime: '10:00', room: 'Aula 4' },
-                        { id: 'sch-4', groupId: 'grp-2', day: 2, startTime: '10:20', endTime: '11:10', room: 'Aula 8' },
-                        { id: 'sch-5', groupId: 'grp-1', day: 3, startTime: '07:30', endTime: '08:20', room: 'Aula 4' },
-                        { id: 'sch-6', groupId: 'grp-2', day: 4, startTime: '08:20', endTime: '09:10', room: 'Aula 8' },
-                        { id: 'sch-7', groupId: 'grp-1', day: 5, startTime: '11:10', endTime: '12:00', room: 'Aula 4' }
+                        { id: 'sch-3', groupId: 'grp-1', day: 2, startTime: '09:10', endTime: '10:00', room: 'Aula 4' }
                     ]
                 },
                 rubrics: [
@@ -1476,11 +1559,6 @@
                         id: 'rub-1', title: 'Rúbrica: Proyecto Matemático', type: 'rubrica',
                         pda: 'Modela y resuelve diversas situaciones a través de ecuaciones proporcionales con constante positiva y negativa.',
                         indicators: ['Planteamiento y comprensión del problema', 'Procedimiento y operaciones correctas', 'Presentación, orden y entrega puntual']
-                    },
-                    {
-                        id: 'rub-2', title: 'Lista de Cotejo: Cuaderno y Ejercicios', type: 'cotejo',
-                        pda: 'Compara y ordena números con signo (enteros, fracciones y decimales) en la recta numérica.',
-                        indicators: ['Incluye fecha, título y aprendizaje esperado', 'Procedimientos completos', 'Operaciones verificadas y corregidas']
                     }
                 ],
                 groups: [
@@ -1504,98 +1582,23 @@
                         ],
                         activities: [
                             { id: 'act-1', trimester: '1', partialCut: '1', categoryId: 'crit-1', rubricId: '', title: 'Fracciones y Decimales', date: todayStr, isOpen: true },
-                            { id: 'act-2', trimester: '1', partialCut: '1', categoryId: 'crit-1', rubricId: 'rub-2', title: 'Ejercicios Recta Numérica', date: todayStr, isOpen: true },
-                            { id: 'act-3', trimester: '1', partialCut: '2', categoryId: 'crit-2', rubricId: 'rub-1', title: 'Proyecto: Presupuesto Familiar', date: todayStr, isOpen: true },
-                            { id: 'act-4', trimester: '1', partialCut: '2', categoryId: 'crit-3', rubricId: '', title: 'Evaluación Parcial 1', date: '2026-12-01', isOpen: false }
+                            { id: 'act-2', trimester: '1', partialCut: '1', categoryId: 'crit-1', rubricId: '', title: 'Ejercicios Recta Numérica', date: todayStr, isOpen: true },
+                            { id: 'act-3', trimester: '1', partialCut: '2', categoryId: 'crit-2', rubricId: 'rub-1', title: 'Proyecto: Presupuesto Familiar', date: todayStr, isOpen: true }
                         ],
                         grades: {
-                            'st-1': { 'act-1': 10, 'act-2': 9.5, 'act-3': 10, 'act-4': 9.0 },
-                            'st-2': { 'act-1': 8, 'act-2': 7, 'act-3': 8.5, 'act-4': 7.5 },
-                            'st-3': { 'act-1': 5, 'act-2': 5, 'act-3': 6, 'act-4': 5.0 },
-                            'st-4': { 'act-1': 9, 'act-2': 10, 'act-3': 9, 'act-4': 8.5 },
-                            'st-5': { 'act-1': 7, 'act-2': 8, 'act-3': 7.5, 'act-4': 7.0 },
-                            'st-6': { 'act-1': 5, 'act-2': 6, 'act-3': 5, 'act-4': 5.5 },
-                            'st-7': { 'act-1': 10, 'act-2': 10, 'act-3': 9.5, 'act-4': 10 },
-                            'st-8': { 'act-1': 8.5, 'act-2': 8, 'act-3': 8, 'act-4': 7.5 }
+                            'st-1': { 'act-1': 10, 'act-2': 9.5, 'act-3': 10 },
+                            'st-2': { 'act-1': 8, 'act-2': 7, 'act-3': 8.5 },
+                            'st-3': { 'act-1': 5, 'act-2': 5, 'act-3': 6 },
+                            'st-4': { 'act-1': 9, 'act-2': 10, 'act-3': 9 },
+                            'st-5': { 'act-1': 7, 'act-2': 8, 'act-3': 7.5 },
+                            'st-6': { 'act-1': 5, 'act-2': 6, 'act-3': 5 },
+                            'st-7': { 'act-1': 10, 'act-2': 10, 'act-3': 9.5 },
+                            'st-8': { 'act-1': 8.5, 'act-2': 8, 'act-3': 8 }
                         },
                         attendance: {
                             [todayStr]: { 'st-1': 'A', 'st-2': 'A', 'st-3': 'F', 'st-4': 'A', 'st-5': 'R', 'st-6': 'F', 'st-7': 'A', 'st-8': 'A' }
                         },
-                        dailyLogs: {
-                            [todayStr]: {
-                                topic: 'Ubicación de fracciones y decimales positivos y negativos en la recta numérica.',
-                                cte: 'Reforzar cálculo mental en los primeros 5 minutos de sesión.'
-                            }
-                        },
-                        incidents: [
-                            { id: 'inc-1', studentId: 'st-3', date: todayStr, type: 'Incumplimiento de tarea/material', note: 'No entregó ejercicios de recta numérica ni trajo cuaderno.' },
-                            { id: 'inc-2', studentId: 'st-6', date: todayStr, type: 'No trabajó en clase', note: 'Se distrajo durante la sesión y no completó el proyecto.' }
-                        ],
-                        recoveryPlans: {},
-                        portfolioSubmissions: [
-                            {
-                                id: 'sub-1', studentId: 'st-1', activityId: 'act-3', date: todayStr, isLate: false,
-                                comment: 'Subo la tabla comparativa de gastos mensuales y las ecuaciones proporcionales resueltas.',
-                                link: 'https://docs.google.com/document/d/ejemplo-presupuesto', imageData: ''
-                            }
-                        ],
-                        lessonPlans: [
-                            {
-                                id: 'plan-1', trimester: '1', title: 'Proporcionalidad y Presupuesto Familiar',
-                                field: 'Saberes y Pensamiento Científico', methodology: 'Aprendizaje Basado en Indagación (STEAM)',
-                                pda: 'Modela y resuelve diversas situaciones a través de ecuaciones proporcionales con constante positiva y negativa.',
-                                startDate: todayStr, endDate: todayStr,
-                                activitiesDesc: '📌 SESIÓN 1\n  • INICIO: Lluvia de ideas sobre gastos fijos y variables.\n  • DESARROLLO: Construcción de tablas de variación proporcional.\n  • CIERRE: Producto de Presupuesto Familiar.',
-                                completed: false
-                            }
-                        ]
-                    },
-                    {
-                        id: 'grp-2', cycle: '2026-2027', archived: false, grade: '2°', section: 'B', subject: 'Matemáticas',
-                        criteria: [
-                            { id: 'crit-1', name: 'Actividades en Clase', weight: 40, color: 'indigo' },
-                            { id: 'crit-2', name: 'Proyectos / Cuaderno', weight: 30, color: 'emerald' },
-                            { id: 'crit-3', name: 'Examen Parcial', weight: 20, color: 'amber' },
-                            { id: 'crit-4', name: 'Participación', weight: 10, color: 'sky' }
-                        ],
-                        students: [
-                            { id: 'st-201', name: 'Alvarado Torres Diego' },
-                            { id: 'st-202', name: 'Benítez Salgado Valeria' },
-                            { id: 'st-203', name: 'Cárdenas Ruiz Emiliano' }
-                        ],
-                        activities: [
-                            { id: 'act-201', trimester: '1', partialCut: '1', categoryId: 'crit-1', rubricId: '', title: 'Serie de 10 Ejercicios de Potencias', date: todayStr, isOpen: true }
-                        ],
-                        grades: { 'st-201': { 'act-201': 9.0 }, 'st-202': { 'act-201': 10 }, 'st-203': { 'act-201': 5.5 } },
-                        attendance: {}, dailyLogs: {}, incidents: [], recoveryPlans: {}, portfolioSubmissions: [], lessonPlans: []
-                    }
-                ]
-            };
-        }
-
-        function buildColleagueDemoState() {
-            return {
-                activeGroupId: 'grp-esp-1', activeCycleFolder: 'ALL', activeTrimester: '1', isOfflineMode: false,
-                scheduleConfig: { cycleStart: '2026-08-24', cycleEnd: '2027-07-16', slots: [] },
-                rubrics: [],
-                groups: [
-                    {
-                        id: 'grp-esp-1', cycle: '2026-2027', archived: false, grade: '3°', section: 'C', subject: 'Español',
-                        criteria: [
-                            { id: 'crit-1', name: 'Producción de Textos', weight: 40, color: 'indigo' },
-                            { id: 'crit-2', name: 'Proyectos Comunitarios', weight: 30, color: 'emerald' },
-                            { id: 'crit-3', name: 'Comprensión Lectora', weight: 20, color: 'amber' },
-                            { id: 'crit-4', name: 'Expresión Oral', weight: 10, color: 'sky' }
-                        ],
-                        students: [
-                            { id: 'st-e1', name: 'Mendoza Cruz Mariana' },
-                            { id: 'st-e2', name: 'Navarro Ortiz Alejandro' }
-                        ],
-                        activities: [
-                            { id: 'act-e1', trimester: '1', partialCut: '1', categoryId: 'crit-1', rubricId: '', title: 'Borrador de Ensayo Comunitario', date: todayStr, isOpen: true }
-                        ],
-                        grades: { 'st-e1': { 'act-e1': 9.5 }, 'st-e2': { 'act-e1': 8.0 } },
-                        attendance: {}, dailyLogs: {}, incidents: [], recoveryPlans: {}, portfolioSubmissions: [], lessonPlans: []
+                        dailyLogs: {}, incidents: [], recoveryPlans: {}, portfolioSubmissions: [], lessonPlans: []
                     }
                 ]
             };
@@ -1615,8 +1618,7 @@
                 reg = {
                     inviteCode: 'NEM-2026',
                     users: [
-                        { id: 'usr-admin-1', name: 'Prof. Miguel Terriquez (Admin)', email: 'admin@aulamx.edu.mx', password: 'Admin2026', role: 'ADMIN', active: true, createdAt: todayStr, lastLogin: todayStr },
-                        { id: 'usr-colega-1', name: 'Prof. Laura Sánchez (Español)', email: 'colega@aulamx.edu.mx', password: 'Docente2026', role: 'DOCENTE', active: true, createdAt: todayStr, lastLogin: todayStr }
+                        { id: 'usr-admin-1', name: 'Prof. Miguel Terriquez (Admin)', email: 'admin@aulamx.edu.mx', password: 'Admin2026', role: 'ADMIN', active: true, createdAt: todayStr, lastLogin: todayStr }
                     ]
                 };
                 localStorage.setItem(AUTH_REGISTRY_KEY, JSON.stringify(reg));
@@ -1779,7 +1781,7 @@
                 });
         }
 
-        let appState = buildAdminDemoState();
+        let appState = buildBlankTeacherState();
         let currentEvalCell = { studentId: null, activityId: null, rubricSelections: [] };
         let currentReportStudentId = null;
         let currentIncidentStudentId = null;
@@ -1788,9 +1790,10 @@
         let lastAiSuggestedActivities = [];
         let portalUploadedImageBase64 = '';
         let pendingDeleteAction = null;
+        let stepAttendanceIndex = 0;
 
         function getCurrentUser() {
-            const sessionId = localStorage.getItem(ACTIVE_SESSION_KEY);
+            const sessionId = sessionStorage.getItem(ACTIVE_SESSION_KEY);
             if (!sessionId) return null;
             return getAuthRegistry().users.find(u => u.id === sessionId && u.active) || null;
         }
@@ -1805,7 +1808,7 @@
                     if (parsed && Array.isArray(parsed.groups) && parsed.groups.length > 0) return parsed;
                 } catch (e) {}
             }
-            const fresh = userId === 'usr-colega-1' ? buildColleagueDemoState() : buildAdminDemoState();
+            const fresh = userId === 'usr-admin-1' ? buildAdminDemoState() : buildBlankTeacherState();
             localStorage.setItem(getUserStorageKey(userId), JSON.stringify(fresh));
             return fresh;
         }
@@ -1821,12 +1824,6 @@
                     appState: JSON.stringify(appState)
                 }, { merge: true }).catch(() => {});
             }
-        }
-
-        function quickFillLogin(email, pass) {
-            document.getElementById('loginEmail').value = email;
-            document.getElementById('loginPassword').value = pass;
-            handleUserLogin(new Event('submit'));
         }
 
         function switchAuthMode(mode) {
@@ -1848,7 +1845,7 @@
             user.lastLogin = new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
             user.loginCount = (user.loginCount || 0) + 1;
             saveAuthRegistry(reg);
-            localStorage.setItem(ACTIVE_SESSION_KEY, user.id);
+            sessionStorage.setItem(ACTIVE_SESSION_KEY, user.id);
             await activateAuthenticatedWorkspace(user);
             showToast(`Bienvenido(a), ${user.name}`);
         }
@@ -1866,11 +1863,13 @@
                 id: 'usr-' + Date.now(), name, email, password, role: 'DOCENTE', active: true,
                 createdAt: todayStr, lastLogin: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }), loginCount: 1
             };
+            // Inicializar cuenta nueva 100% en blanco
+            localStorage.setItem(getUserStorageKey(newUser.id), JSON.stringify(buildBlankTeacherState()));
             reg.users.push(newUser);
             saveAuthRegistry(reg);
-            localStorage.setItem(ACTIVE_SESSION_KEY, newUser.id);
+            sessionStorage.setItem(ACTIVE_SESSION_KEY, newUser.id);
             await activateAuthenticatedWorkspace(newUser);
-            showToast("Cuenta creada con espacio privado aislado");
+            showToast("Cuenta creada en blanco y lista para configurar");
         }
 
         async function activateAuthenticatedWorkspace(user) {
@@ -1938,6 +1937,7 @@
 
         function logoutCurrentUser() {
             if (cloudUnsubscribeSubmissions) { cloudUnsubscribeSubmissions(); cloudUnsubscribeSubmissions = null; }
+            sessionStorage.removeItem(ACTIVE_SESSION_KEY);
             localStorage.removeItem(ACTIVE_SESSION_KEY);
             closeModal('modalUserProfile');
             document.getElementById('app').classList.add('hidden');
@@ -1946,7 +1946,7 @@
             showToast("Sesión cerrada");
         }
 
-        // ADMINISTRACIÓN Y AUDITORÍA
+        // ADMINISTRACIÓN Y AUDITORÍA (CON ELIMINACIÓN PERMANENTE DE USUARIOS)
         function renderAdminUsersPanel() {
             const currentUser = getCurrentUser();
             if (!currentUser || currentUser.role !== 'ADMIN') return;
@@ -2004,12 +2004,35 @@
                     <td class="py-3 px-4 text-right">
                         <div class="inline-flex items-center gap-1.5">
                             <button type="button" onclick="openAdminResetPassModal('${u.id}')" class="px-2.5 py-1 rounded-lg font-semibold text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">🔑 Clave</button>
-                            ${!isSelf ? `<button type="button" onclick="toggleUserActiveStatus('${u.id}')" class="px-2.5 py-1 rounded-lg font-semibold text-xs border transition ${u.active ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${u.active ? 'Suspender' : 'Activar'}</button>` : '<span class="text-[11px] text-slate-400 italic ml-1">Tú</span>'}
+                            ${!isSelf ? `
+                                <button type="button" onclick="toggleUserActiveStatus('${u.id}')" class="px-2.5 py-1 rounded-lg font-semibold text-xs border transition ${u.active ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${u.active ? 'Suspender' : 'Activar'}</button>
+                                <button type="button" onclick="requestDeleteUserPermanently('${u.id}')" title="Eliminar usuario permanentemente" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            ` : '<span class="text-[11px] text-slate-400 italic ml-1">Tú</span>'}
                         </div>
                     </td>
                 </tr>`;
             }).join('');
             lucide.createIcons();
+        }
+
+        function requestDeleteUserPermanently(userId) {
+            const reg = getAuthRegistry();
+            const target = reg.users.find(u => u.id === userId);
+            if (!target) return;
+            pendingDeleteAction = async () => {
+                const updatedReg = getAuthRegistry();
+                updatedReg.users = updatedReg.users.filter(u => u.id !== userId);
+                saveAuthRegistry(updatedReg);
+                localStorage.removeItem(getUserStorageKey(userId));
+                if (isCloudConnected && firestoreDb) {
+                    await firestoreDb.collection('docentes').doc(userId).delete().catch(() => {});
+                }
+                renderAdminUsersPanel();
+                showToast(`Usuario ${target.name} eliminado permanentemente`);
+            };
+            document.getElementById('confirmDeleteTitle').textContent = `¿Eliminar a ${target.name}?`;
+            document.getElementById('confirmDeleteMessage').textContent = "Esta acción borrará permanentemente su cuenta, grupos, alumnos y calificaciones tanto en local como en la nube.";
+            openModal('modalConfirmDelete');
         }
 
         function formatModuleFriendlyName(k) {
@@ -2082,20 +2105,30 @@
             showToast(`Código actualizado a: ${code}`);
         }
 
-        function adminCreateUserAccount(e) {
+        async function adminCreateUserAccount(e) {
             e.preventDefault();
             const name = document.getElementById('admNewUserName').value.trim();
             const email = document.getElementById('admNewUserEmail').value.trim().toLowerCase();
             const password = document.getElementById('admNewUserPass').value.trim();
             const reg = getAuthRegistry();
             if (reg.users.some(u => u.email.toLowerCase() === email)) { showToast("Correo ya registrado"); return; }
-            reg.users.push({ id: 'usr-' + Date.now(), name, email, password, role: 'DOCENTE', active: true, createdAt: todayStr, lastLogin: 'Sin ingresar aún' });
+            const newUserId = 'usr-' + Date.now();
+            const blankState = buildBlankTeacherState();
+            localStorage.setItem(getUserStorageKey(newUserId), JSON.stringify(blankState));
+            if (isCloudConnected && firestoreDb) {
+                await firestoreDb.collection('docentes').doc(newUserId).set({
+                    ownerEmail: email,
+                    updatedAt: new Date().toISOString(),
+                    appState: JSON.stringify(blankState)
+                }, { merge: true }).catch(() => {});
+            }
+            reg.users.push({ id: newUserId, name, email, password, role: 'DOCENTE', active: true, createdAt: todayStr, lastLogin: 'Sin ingresar aún' });
             saveAuthRegistry(reg);
             document.getElementById('admNewUserName').value = '';
             document.getElementById('admNewUserEmail').value = '';
             document.getElementById('admNewUserPass').value = '';
             renderAdminUsersPanel();
-            showToast(`Cuenta creada para ${name}`);
+            showToast(`Cuenta en blanco creada para ${name}`);
         }
 
         function toggleUserActiveStatus(userId) {
@@ -2654,7 +2687,12 @@
         // RÚBRICAS Y LISTAS DE COTEJO
         function renderRubricsBank() {
             document.getElementById('rubricCountBadge').textContent = appState.rubrics.length;
-            document.getElementById('rubricsGrid').innerHTML = appState.rubrics.map(r => `
+            const grid = document.getElementById('rubricsGrid');
+            if (appState.rubrics.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">No hay instrumentos creados aún. Crea una rúbrica o lista de cotejo para evaluar tus actividades.</div>`;
+                return;
+            }
+            grid.innerHTML = appState.rubrics.map(r => `
                 <div onclick="openRubricPreviewModal('${r.id}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-indigo-400 shadow-sm cursor-pointer transition space-y-2">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${r.type === 'rubrica' ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-700'}">${r.type === 'rubrica' ? 'Rúbrica Analítica' : 'Lista de Cotejo'}</span>
@@ -2839,7 +2877,7 @@
             lucide.createIcons();
         }
 
-        // PASE DE LISTA TÁCTIL, QR Y BITÁCORA
+        // PASE DE LISTA TÁCTIL, MODAL 1 POR 1, QR Y BITÁCORA
         function renderAttendance() {
             const group = getActiveGroup();
             const dateStr = document.getElementById('attendanceDate')?.value || todayStr;
@@ -2856,29 +2894,87 @@
             document.getElementById('dailyLogCte').value = log.cte || '';
 
             let cA = 0, cF = 0, cR = 0, cJ = 0;
-            document.getElementById('attendanceList').innerHTML = group.students.map((st, idx) => {
-                const status = dayAtt[st.id] || 'A';
-                if (status === 'A') cA++; else if (status === 'F') cF++; else if (status === 'R') cR++; else if (status === 'J') cJ++;
-                return `<div class="p-3 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-semibold text-slate-800 truncate"><strong class="text-slate-400 mr-1.5">${idx + 1}.</strong>${st.name}</span>
-                    <div class="flex gap-1.5 flex-shrink-0">
-                        ${['A', 'F', 'R', 'J'].map(code => {
-                            const activeCls = {
-                                A: 'bg-emerald-600 text-white border-emerald-600',
-                                F: 'bg-rose-600 text-white border-rose-600',
-                                R: 'bg-amber-500 text-white border-amber-500',
-                                J: 'bg-sky-600 text-white border-sky-600'
-                            }[code];
-                            return `<button onclick="setStudentAttendance('${st.id}', '${code}')" class="w-8 h-8 rounded-xl text-xs font-extrabold border transition ${status === code ? activeCls : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'}">${code}</button>`;
-                        }).join('')}
-                    </div>
-                </div>`;
-            }).join('');
+            const listContainer = document.getElementById('attendanceList');
+            if (group.students.length === 0) {
+                listContainer.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">No hay alumnos en este grupo. Agrégalos en <strong>Gestión → Lista de Alumnos</strong>.</div>`;
+            } else {
+                listContainer.innerHTML = group.students.map((st, idx) => {
+                    const status = dayAtt[st.id] || 'A';
+                    if (status === 'A') cA++; else if (status === 'F') cF++; else if (status === 'R') cR++; else if (status === 'J') cJ++;
+                    return `<div class="p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <span class="text-sm font-semibold text-slate-800"><strong class="text-slate-400 mr-1.5">${idx + 1}.</strong>${st.name}</span>
+                        <div class="grid grid-cols-4 sm:flex gap-2 flex-shrink-0">
+                            ${['A', 'F', 'R', 'J'].map(code => {
+                                const activeCls = {
+                                    A: 'bg-emerald-600 text-white border-emerald-600 shadow-xs',
+                                    F: 'bg-rose-600 text-white border-rose-600 shadow-xs',
+                                    R: 'bg-amber-500 text-white border-amber-500 shadow-xs',
+                                    J: 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                                }[code];
+                                return `<button onclick="setStudentAttendance('${st.id}', '${code}')" class="h-10 sm:w-10 rounded-xl text-xs font-extrabold border transition active:scale-95 ${status === code ? activeCls : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">${code}</button>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
 
             document.getElementById('attCountA').textContent = cA;
             document.getElementById('attCountF').textContent = cF;
             document.getElementById('attCountR').textContent = cR;
             document.getElementById('attCountJ').textContent = cJ;
+        }
+
+        function openStepByStepAttendanceModal() {
+            const group = getActiveGroup();
+            if (!group || group.students.length === 0) {
+                showToast("Agrega alumnos al grupo primero para pasar lista");
+                return;
+            }
+            stepAttendanceIndex = 0;
+            renderStepAttendanceCard();
+            openModal('modalStepAttendance');
+            lucide.createIcons();
+        }
+
+        function renderStepAttendanceCard() {
+            const group = getActiveGroup();
+            const total = group.students.length;
+            const st = group.students[stepAttendanceIndex];
+            if (!st) return;
+            const dateStr = document.getElementById('attendanceDate')?.value || todayStr;
+            const status = (group.attendance[dateStr] && group.attendance[dateStr][st.id]) || 'A';
+            const statusNames = { A: '✅ Asistencia (A)', F: '❌ Falta (F)', R: '⏰ Retardo (R)', J: '📄 Justificante (J)' };
+
+            document.getElementById('stepAttGroupBadge').textContent = `${group.grade} ${group.section} • ${group.subject}`;
+            document.getElementById('stepAttCounter').textContent = `Alumno ${stepAttendanceIndex + 1} de ${total}`;
+            document.getElementById('stepAttDateLabel').textContent = dateStr;
+            document.getElementById('stepAttProgressBar').style.width = `${Math.round(((stepAttendanceIndex + 1) / total) * 100)}%`;
+            document.getElementById('stepAttListNumber').textContent = `N.L. ${stepAttendanceIndex + 1}`;
+            document.getElementById('stepAttStudentName').textContent = st.name;
+            document.getElementById('stepAttCurrentStatus').textContent = statusNames[status] || statusNames.A;
+            document.getElementById('btnStepAttPrev').disabled = stepAttendanceIndex === 0;
+            document.getElementById('btnStepAttPrev').classList.toggle('opacity-40', stepAttendanceIndex === 0);
+        }
+
+        function recordStepAttendance(code) {
+            const group = getActiveGroup();
+            const st = group.students[stepAttendanceIndex];
+            if (!st) return;
+            setStudentAttendance(st.id, code);
+            if (stepAttendanceIndex < group.students.length - 1) {
+                stepAttendanceIndex++;
+                renderStepAttendanceCard();
+            } else {
+                closeModal('modalStepAttendance');
+                showToast("✅ Pase de lista completado para todo el grupo");
+            }
+        }
+
+        function stepAttendancePrev() {
+            if (stepAttendanceIndex > 0) {
+                stepAttendanceIndex--;
+                renderStepAttendanceCard();
+            }
         }
 
         function setStudentAttendance(studentId, status) {
@@ -3268,10 +3364,15 @@
             openModal('modalEvidenceViewer');
         }
 
-        // GESTIÓN: ALUMNOS, BOLETAS, BITÁCORA COMPLETA, SUSTENTO DEL 5 Y PONDERACIÓN
+        // GESTIÓN: ALUMNOS, BOLETAS, BITÁCORA COMPLETA, SUSTENTO DEL 5 Y PONDERACIÓN (CON ELIMINAR RUBRO)
         function renderStudentsList() {
             const group = getActiveGroup();
-            document.getElementById('studentsTableBody').innerHTML = group.students.map((st, idx) => {
+            const tbody = document.getElementById('studentsTableBody');
+            if (group.students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">No hay alumnos en este grupo. Usa los botones superiores para agregar o importar desde Excel.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = group.students.map((st, idx) => {
                 const stats = calculateStudentStats(group, st.id);
                 return `<tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 font-bold text-slate-400">${idx + 1}</td>
@@ -3550,7 +3651,7 @@
             showToast("Plan copiado para WhatsApp");
         }
 
-        // PONDERACIÓN DE RUBROS
+        // PONDERACIÓN DE RUBROS (CON BOTÓN PARA ELIMINAR RUBRO)
         function renderCriteriaEditor() {
             const group = getActiveGroup();
             document.getElementById('criteriaList').innerHTML = group.criteria.map((c, i) => `
@@ -3558,13 +3659,23 @@
                     <input type="text" value="${c.name}" onchange="updateCriterionField(${i}, 'name', this.value)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
                     <input type="number" value="${c.weight}" min="0" max="100" onchange="updateCriterionField(${i}, 'weight', parseInt(this.value)||0)" class="w-20 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-center">
                     <span class="text-xs font-bold text-slate-500">%</span>
+                    ${group.criteria.length > 1 ? `<button type="button" onclick="removeCriterion(${i})" title="Eliminar rubro" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
                 </div>`).join('');
             updateTotalWeightBadge();
+            lucide.createIcons();
         }
 
         function updateCriterionField(idx, field, val) {
             getActiveGroup().criteria[idx][field] = val;
             updateTotalWeightBadge();
+        }
+
+        function removeCriterion(idx) {
+            const group = getActiveGroup();
+            if (group.criteria.length <= 1) return;
+            group.criteria.splice(idx, 1);
+            renderCriteriaEditor();
+            showToast("Rubro eliminado (ajusta los porcentajes a 100% y guarda)");
         }
 
         function updateTotalWeightBadge() {
@@ -3615,11 +3726,11 @@
         function resetDemoDataForCurrentUser() {
             const user = getCurrentUser();
             if (!user) return;
-            appState = user.id === 'usr-colega-1' ? buildColleagueDemoState() : buildAdminDemoState();
+            appState = buildAdminDemoState();
             persistData();
             renderGroupSelector();
             refreshAllViews();
-            showToast("Datos de ejemplo recargados");
+            showToast("Datos de ejemplo cargados");
         }
 
         function downloadTextFile(content, filename, mime) {
@@ -3684,6 +3795,9 @@
             setupInactivityProtection();
             getAuthRegistry();
             if (initFirebaseIfConfigured()) await pullAuthRegistryFromCloud();
+
+            // Limpiar sesiones persistentes antiguas para exigir inicio de sesión explícito
+            localStorage.removeItem(ACTIVE_SESSION_KEY);
 
             const params = new URLSearchParams(window.location.search);
             const currentUser = getCurrentUser();
